@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Skills Test - Login</title>
+    <style>
+        body {
+            background-color: rgb(255, 248, 249);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        .login-card {
+            background: white;
+            padding: 40px;
+            border: 15px solid rgb(250, 218, 235);
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+        }
+        .icon-circle {
+            width: 60px; height: 60px;
+            border: 2px solid rgb(251, 174, 224);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex; justify-content: center; align-items: center;
+            color: rgb(251, 174, 224); font-size: 30px;
+        }
+        h2 { color: rgb(251, 174, 224); margin-bottom: 20px; }
+        .input-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; color: #666; margin-bottom: 5px; }
+        input {
+            width: 100%; padding: 10px;
+            border: 1px solid rgb(251, 174, 224);
+            border-radius: 5px; box-sizing: border-box;
+        }
+        .button-row { display: flex; gap: 10px; margin-top: 20px; }
+        .btn-login {
+            background-color: rgb(251, 174, 224);
+            color: white; border: none; padding: 10px;
+            border-radius: 5px; flex: 1; cursor: pointer;
+        }
+        .btn-login:disabled { background-color: #ccc; cursor: not-allowed; }
+        .btn-cancel {
+            background-color: white; border: 1px solid rgb(251, 174, 224);
+            padding: 10px; border-radius: 5px; flex: 1; cursor: pointer;
+        }
+        #status-msg { margin-top: 15px; font-size: 13px; font-weight: bold; }
+        .error-text { color: #d9534f; }
+        .locked-text { color: red; text-transform: uppercase; }
+        .forgot-link { display:block; margin-top:15px; font-size:12px; color:#007bff; text-decoration:none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="icon-circle">👩‍💻</div>
+        <h2>Login</h2>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>👤 Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="input-group">
+                <label>🔐 Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" id="loginBtn" class="btn-login">Login</button>
+                <button type="button" id="cancelBtn" class="btn-cancel">Cancel</button>
+            </div>
+            
+            <div id="status-msg">Attempts remaining: 3</div>
+            
+            <a href="#" class="forgot-link">Forgot password?</a>
+        </form>
+    </div>
+
+    <script>
+        let attempts = 0;
+        const maxAttempts = 3;
+        const correctUser = "sampleuser67";
+        const correctPass = "12345678";
+
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const statusMsg = document.getElementById('status-msg');
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === correctUser && pass === correctPass) {
+                alert("Login Successful!");
+                window.location.href = "notebooks.html"; 
+            } else {
+                attempts++;
+                let remaining = maxAttempts - attempts;
+
+                if (attempts >= maxAttempts) {
+                    loginBtn.disabled = true;
+                    statusMsg.innerHTML = "<span class='locked-text'>Account Locked. Refresh to restart.</span>";
+                    alert("Maximum attempts reached.");
+                } else {
+                    statusMsg.innerHTML = `<span class='error-text'>Invalid! Attempts left: ${remaining}</span>`;
+                }
+            }
+        });
+
+        document.getElementById('cancelBtn').addEventListener('click', () => {
+            if(!loginBtn.disabled) {
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                statusMsg.innerHTML = "Attempts remaining: " + (maxAttempts - attempts);
+            }
+        });
+    </script>
+</body>
+</html>
